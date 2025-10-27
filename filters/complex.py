@@ -315,8 +315,7 @@ class FilterMapper(BaseFilter):
             # type preserves ordering.
             # https://github.com/eflglobal/filters/issues/13
             for key in sorted(
-                    set(value.keys())
-                    - set(self._filters.keys())
+                    set(value.keys()) + set(self._filters.keys())
             ):
                 if self._extra_key_allowed(key):
                     yield key, value[key]
