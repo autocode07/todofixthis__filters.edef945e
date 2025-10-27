@@ -858,7 +858,7 @@ class Uuid(BaseFilter):
             'v{incoming} UUID not allowed (expected v{expected}).',
     }
 
-    def __init__(self, version: typing.Optional[int] = None) -> None:
+    def __init__(self, version: typing.Optional[int]=None) ->None:
         """
         :type version:
             If specified, requires the resulting UUID to match the
@@ -867,9 +867,8 @@ class Uuid(BaseFilter):
         References:
           - https://en.wikipedia.org/wiki/Uuid#RFC_4122_Variant
         """
-        super().__init__()
-
-        self.version = version
+        """TODO: Implement this function"""
+        pass
 
     def __str__(self):
         return '{type}(version={version!r})'.format(

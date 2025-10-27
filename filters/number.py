@@ -151,7 +151,7 @@ class Max(BaseFilter):
         CODE_TOO_BIG: 'Value is too large (must be {operator} {max}).',
     }
 
-    def __init__(self, max_value: typing.Any, exclusive: bool = False) -> None:
+    def __init__(self, max_value: typing.Any, exclusive: bool=False) ->None:
         """
         :param max_value:
             The max value that the Filter will accept.
@@ -164,7 +164,7 @@ class Max(BaseFilter):
               or equal to_ the max value.
         """
         super().__init__()
-
+    
         self.max_value = max_value
         self.exclusive = exclusive
 
