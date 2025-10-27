@@ -55,25 +55,6 @@ class FilterExtensionRegistry(EntryPointClassRegistry):
         return repr(self._get_cache())
 
     def _get_cache(self) -> typing.Dict[str, typing.Type[BaseFilter]]:
-        if self._cache is None:
-            self._cache = {}
-
-            for target in iter_entry_points(
-                    self.group):  # type: EntryPoint
-                filter_ = target.load()
-
-                ift_result = is_filter_type(filter_)
-
-                if ift_result is True:
-                    logger.debug(
-                        'Registering extension filter '
-                        '{cls.__module__}.{cls.__name__} as {name}.'.format(
-                            cls=filter_,
-                            name=target.name,
-                        ),
-                    )
-
-                    self._cache[target.name] = filter_
 
         return self._cache
 
