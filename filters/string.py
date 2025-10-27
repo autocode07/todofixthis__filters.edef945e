@@ -668,7 +668,7 @@ class Strip(BaseFilter):
         return value
 
 
-class Unicode(BaseFilter):
+class Unicode():
     """
     Converts a value into a unicode string.
 
