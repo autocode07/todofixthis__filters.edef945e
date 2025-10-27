@@ -39,12 +39,6 @@ class Base64Decode(BaseFilter):
         CODE_INVALID: 'Base64-encoded value expected.',
     }
 
-    def __init__(self):
-        super().__init__()
-
-        self.whitespace_re = regex.compile(b'[ \t\r\n]+', regex.ASCII)
-        self.base64_re = regex.compile(b'^[-+_/A-Za-z0-9=]+$', regex.ASCII)
-
     def _apply(self, value):
         value = self._filter(value, Type(bytes))  # type: bytes
 
