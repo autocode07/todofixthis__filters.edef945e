@@ -29,7 +29,7 @@ __all__ = [
 ]
 
 
-class Base64Decode(BaseFilter):
+class Base64Decode():
     """
     Decodes an incoming value using the Base64 algo.
     """
