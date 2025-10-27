@@ -220,10 +220,17 @@ class JsonDecode(BaseFilter):
             return None
 
         try:
-            # :see: http://stackoverflow.com/a/6921760
-            return self.decoder(value, object_pairs_hook=OrderedDict)
-        except ValueError:
-            return self._invalid_value(value, self.CODE_INVALID, exc_info=True)
+            # Use OrderedDict to preserve key order in JSON objects
+            if self.decoder == json.loads:
+                return self.decoder(value, object_pairs_hook=OrderedDict)
+            else:
+                return self.decoder(value)
+        except (ValueError, TypeError):
+            return self._invalid_value(
+                value=value,
+                reason=self.CODE_INVALID,
+                exc_info=True,
+            )
 
 
 class MaxBytes(BaseFilter):
