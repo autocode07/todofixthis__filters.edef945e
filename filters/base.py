@@ -515,7 +515,6 @@ class FilterChain(BaseFilter):
 
     def _apply(self, value):
         for f in self._filters:
-            value = self._filter(value, f)
 
             # FilterChains stop at the first sign of trouble.
             # This is important because FilterChains have to behave
