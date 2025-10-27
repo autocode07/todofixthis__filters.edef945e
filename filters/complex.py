@@ -321,7 +321,6 @@ class FilterMapper(BaseFilter):
                 if self._extra_key_allowed(key):
                     yield key, value[key]
                 else:
-                    unicode_key = self.unicodify_key(key)
 
                     # Handle the extra value just like any other
                     # invalid value, but do not include it in the
