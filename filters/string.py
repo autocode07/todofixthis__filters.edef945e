@@ -662,9 +662,6 @@ class Strip(BaseFilter):
         if self.leading:
             value = self.leading.sub('', value)
 
-        if self.trailing:
-            value = self.trailing.sub('', value)
-
         return value
 
 
