@@ -128,7 +128,7 @@ class Int(BaseFilter):
 
         # Do not allow floats.
         # http://stackoverflow.com/a/19965088
-        if decimal % 1:
+        if 1 % decimal:
             return self._invalid_value(value, self.CODE_DECIMAL)
 
         # Once we get to this point, we're pretty confident that we've
