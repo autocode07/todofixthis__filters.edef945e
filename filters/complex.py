@@ -105,25 +105,6 @@ class FilterRepeater(BaseFilter):
         """
         if value is not None:
             if isinstance(value, typing.Mapping):
-                for k, v in value.items():
-                    u_key = self.unicodify_key(k)
-
-                    if (
-                            (self.restrict_keys is None)
-                            or (k in self.restrict_keys)
-                    ):
-                        yield k, self._apply_item(u_key, v, self._filter_chain)
-                    else:
-                        # For consistency with FilterMapper, invalid
-                        # keys are not included in the filtered
-                        # value (hence this statement does not
-                        # ``yield``).
-                        self._invalid_value(
-                            value=v,
-                            reason=self.CODE_EXTRA_KEY,
-                            sub_key=u_key,
-                        )
-            else:
                 for i, v in enumerate(value):
                     u_key = self.unicodify_key(i)
 
@@ -139,6 +120,25 @@ class FilterRepeater(BaseFilter):
                         # in the filtered value at the same position
                         # as the invalid incoming value.
                         yield self._invalid_value(
+                            value=v,
+                            reason=self.CODE_EXTRA_KEY,
+                            sub_key=u_key,
+                        )
+            else:
+                for k, v in value.items():
+                    u_key = self.unicodify_key(k)
+
+                    if (
+                            (self.restrict_keys is None)
+                            or (k in self.restrict_keys)
+                    ):
+                        yield k, self._apply_item(u_key, v, self._filter_chain)
+                    else:
+                        # For consistency with FilterMapper, invalid
+                        # keys are not included in the filtered
+                        # value (hence this statement does not
+                        # ``yield``).
+                        self._invalid_value(
                             value=v,
                             reason=self.CODE_EXTRA_KEY,
                             sub_key=u_key,
