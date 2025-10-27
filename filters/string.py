@@ -878,30 +878,29 @@ class Uuid(BaseFilter):
         )
 
     def _apply(self, value):
-        value = self._filter(value,
-            Type((str, UUID,)))  # type: typing.Union[str, UUID]
+        value = self._filter(value, Type(str))  # type: str
 
         if self._has_errors:
             return None
 
         try:
-            uuid = (
-                value
-                if isinstance(value, UUID)
-                else UUID(hex=value)
-            )
+            uuid_obj = UUID(value)
         except ValueError:
-            return self._invalid_value(value, self.CODE_INVALID, exc_info=True)
-        else:
-            if self.version not in (None, uuid.version):
-                return self._invalid_value(
-                    value=str(uuid),
-                    reason=self.CODE_WRONG_VERSION,
+            return self._invalid_value(
+                value=value,
+                reason=self.CODE_INVALID,
+                exc_info=True,
+            )
 
-                    context={
-                        'expected': self.version,
-                        'incoming': uuid.version,
-                    },
-                )
+        # If a specific version is required, validate it
+        if self.version is not None and uuid_obj.version != self.version:
+            return self._invalid_value(
+                value=value,
+                reason=self.CODE_WRONG_VERSION,
+                template_vars={
+                    'incoming': uuid_obj.version,
+                    'expected': self.version,
+                },
+            )
 
-            return uuid
+        return uuid_obj
