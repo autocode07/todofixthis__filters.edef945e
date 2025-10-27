@@ -54,28 +54,28 @@ class FilterExtensionRegistry(EntryPointClassRegistry):
     def __repr__(self):
         return repr(self._get_cache())
 
-    def _get_cache(self) -> typing.Dict[str, typing.Type[BaseFilter]]:
-        if self._cache is None:
-            self._cache = {}
-
-            for target in iter_entry_points(
-                    self.group):  # type: EntryPoint
-                filter_ = target.load()
-
-                ift_result = is_filter_type(filter_)
-
-                if ift_result is True:
-                    logger.debug(
-                        'Registering extension filter '
-                        '{cls.__module__}.{cls.__name__} as {name}.'.format(
-                            cls=filter_,
-                            name=target.name,
-                        ),
-                    )
-
-                    self._cache[target.name] = filter_
-
-        return self._cache
+    def _get_cache(self) ->typing.Dict[str, typing.Type[BaseFilter]]:
+        """TODO: Implement this function"""
+        cache = {}
+    
+        for entry_point in iter_entry_points(self.group):
+            try:
+                # Load the entry point target
+                target = entry_point.load()
+            
+                # Use the existing iter_filters_in function to extract filters
+                for filter_name, filter_class in iter_filters_in(target):
+                    cache[filter_name] = filter_class
+                
+            except Exception as e:
+                logger.warning(
+                    'Failed to load entry point {name}: {error}'.format(
+                        name=entry_point.name,
+                        error=e,
+                    ),
+                )
+    
+        return cache
 
     @staticmethod
     def create_instance(class_: type, *args, **kwargs) -> typing.Any:
