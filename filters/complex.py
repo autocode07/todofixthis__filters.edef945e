@@ -298,17 +298,16 @@ class FilterMapper(BaseFilter):
                     yield key, self._apply_item(key, value[key], filter_chain)
 
                 elif self._missing_key_allowed(key):
-                    # Filter the missing value as if it was set to
-                    # ``None``.
-                    yield key, self._apply_item(key, None, filter_chain)
-
-                else:
                     # Treat the missing value as invalid.
                     yield key, self._invalid_value(
                         value=None,
                         reason=self.CODE_MISSING_KEY,
                         sub_key=key,
                     )
+                else:
+                    # Filter the missing value as if it was set to
+                    # ``None``.
+                    yield key, self._apply_item(key, None, filter_chain)
 
             # Extra values go last.
             # Note that we iterate in sorted order, in case the result
@@ -319,8 +318,6 @@ class FilterMapper(BaseFilter):
                     - set(self._filters.keys())
             ):
                 if self._extra_key_allowed(key):
-                    yield key, value[key]
-                else:
                     unicode_key = self.unicodify_key(key)
 
                     # Handle the extra value just like any other
@@ -336,6 +333,8 @@ class FilterMapper(BaseFilter):
                             'actual_key': unicode_key,
                         },
                     )
+                else:
+                    yield key, value[key]
 
     def _apply_item(
             self,
