@@ -685,38 +685,6 @@ class Unicode(BaseFilter):
         CODE_DECODE_ERROR: 'This value cannot be decoded using {encoding}.',
     }
 
-    def __init__(
-            self,
-            encoding: str = 'utf-8',
-            normalize: bool = True,
-    ) -> None:
-        """
-        :param encoding:
-            Used to decode non-unicode values.
-
-        :param normalize:
-            Whether to normalize the resulting value:
-                - Convert to NFC form.
-                - Remove non-printable characters.
-                - Convert all line endings to unix-style ('\n').
-        """
-        super().__init__()
-
-        self.encoding = encoding
-        self.normalize = normalize
-
-        if self.normalize:
-            #
-            # Compile the regex that we will use to remove non-
-            # printables from the resulting unicode.
-            # http://www.regular-expressions.info/unicode.html#category
-            #
-            # Note: using a double negative so that we can exclude
-            # newlines, which are technically considered control chars.
-            # http://stackoverflow.com/a/3469155
-            #
-            self.npr = regex.compile(r'[^\P{C}\s]+', regex.UNICODE)
-
     def __str__(self):
         return '{type}(encoding={encoding!r})'.format(
             type=type(self).__name__,
@@ -778,6 +746,38 @@ class Unicode(BaseFilter):
             )
         else:
             return decoded
+
+    def __init__(
+            self,
+            encoding: str = 'utf-8',
+            normalize: bool = True,
+    ) -> None:
+        """
+        :param encoding:
+            Used to decode non-unicode values.
+
+        :param normalize:
+            Whether to normalize the resulting value:
+                - Convert to NFC form.
+                - Remove non-printable characters.
+                - Convert all line endings to unix-style ('\n').
+        """
+        super().__init__()
+
+        self.encoding = encoding
+        self.normalize = normalize
+
+        if self.normalize:
+            #
+            # Compile the regex that we will use to remove non-
+            # printables from the resulting unicode.
+            # http://www.regular-expressions.info/unicode.html#category
+            #
+            # Note: using a double negative so that we can exclude
+            # newlines, which are technically considered control chars.
+            # http://stackoverflow.com/a/3469155
+            #
+            self.npr = regex.compile(r'[^\P{C}\s]+', regex.UNICODE)
 
 
 class ByteString(Unicode):
